@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Arijit Jhampri",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -84.02,
+      "left": 11.68,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 140.6,
+      "left": 144,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 178.8,
+      "left": 282.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 224.75,
+      "left": 172.8,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "imu1:VCC", "red", [ "h-28.65", "v-67.2" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v38.4", "h-76.88", "v153.6" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "v19.2", "h76.72", "v96" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "v28.8", "h76.72", "v57.6" ] ],
+    [ "btn1:1.l", "esp:4", "green", [ "h0" ] ],
+    [ "btn1:2.r", "esp:GND.3", "green", [ "h29", "v-76.6" ] ],
+    [ "esp:2", "r1:1", "green", [ "h28.8", "v57.6" ] ],
+    [ "r1:2", "led1:C", "green", [ "v0", "h66" ] ],
+    [ "led1:A", "esp:GND.1", "green", [ "v105.6", "h-336", "v-163.2" ] ]
+  ],
+  "dependencies": {}
+}
